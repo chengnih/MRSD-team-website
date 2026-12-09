@@ -1,18 +1,27 @@
 # CMU MRSD Team Website
 
-A lightweight, accessible single-page website introducing a five-person Carnegie Mellon University Master of Science in Robotic Systems Development team. The site contains a compact team overview, a sponsor-facing Team at a Glance section, and detailed member profiles.
+Project website for Ego2WholeBody, CMU MRSD Team H. The site follows the MRSD website structure, with one page per section.
 
 ## Structure
 
-- `index.html` — team overview, Team at a Glance, member profiles, and metadata
+- `index.html` — System Summary: hero, problem description, and use case
+- `system-design.html` — System Design
+- `system-implementation.html` — System Implementation
+- `system-performance.html` — System Performance
+- `project-management.html` — Project Management
+- `media.html` — Media (photos, videos, poster)
+- `team.html` — Team: technical areas and member profiles
+- `documents.html` — Documents (link to the shared Google Drive lab workbook)
 - `styles.css` — responsive visual system and component styles
-- `script.js` — minimal mobile-navigation behavior
-- `assets/team/` — add profile photos here when approved for public use
+- `script.js` — mobile navigation and member-card reveal
+- `assets/` — hero photo, sponsor logos, report figures, and team photos
 - `.nojekyll` — serves the static files directly on GitHub Pages
+
+Every page carries the same header navigation and footer. When adding or renaming a page, update the navigation in all eight HTML files and mark the current page's link with `class="active" aria-current="page"`.
 
 ## Updating profiles
 
-Member content is grouped in the `#members` section of `index.html`. Each profile is an `<article class="member-card">` containing the member's photo, background, strengths, experience, project interests, and available links. Omit missing fields rather than guessing.
+Member content is in the `#members` section of `team.html`, ordered alphabetically by last name. Each profile is an `<article class="member-card">` containing the member's photo, background, strengths, experience, project interests, and available links. Omit missing fields rather than guessing.
 
 To add a public profile photo, place an optimized JPG or WebP in `assets/team/` and replace the member's initials block with:
 

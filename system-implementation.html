@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Implementation · Ego2WholeBody · CMU MRSD Team H</title>
+  <meta name="description" content="Ego2WholeBody system implementation: how each subsystem is built and integrated.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="System Implementation · Ego2WholeBody · CMU MRSD Team H">
+  <meta property="og:description" content="Ego2WholeBody system implementation: how each subsystem is built and integrated.">
+  <meta property="og:url" content="https://chengnih.github.io/MRSD-team-website/system-implementation.html">
+  <link rel="canonical" href="https://chengnih.github.io/MRSD-team-website/system-implementation.html">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="script.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Ego2WholeBody home">Ego2WholeBody</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Open navigation</span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">System Summary</a>
+        <a href="system-design.html">System Design</a>
+        <a href="system-implementation.html" class="active" aria-current="page">System Implementation</a>
+        <a href="system-performance.html">System Performance</a>
+        <a href="project-management.html">Project Management</a>
+        <a href="media.html">Media</a>
+        <a href="team.html">Team</a>
+        <a href="documents.html">Documents</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="shell">
+        <p class="eyebrow">Ego2WholeBody</p>
+        <h1>System Implementation</h1>
+        <p class="lead">How each subsystem is built, tested, and integrated in simulation and on the RP1 humanoid.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="planned-card">
+          <p class="status-pill">Coming soon</p>
+          <h2>What this page will cover</h2>
+          <ul class="planned-list">
+            <li><strong>Robot platform &amp; neck</strong><span>RP1 humanoid, RGB-D head camera, and the added two-axis neck.</span></li>
+            <li><strong>Visual context tracking (S1)</strong><span>View history, occlusion detection, and staleness estimation.</span></li>
+            <li><strong>Carrying policy &amp; task-motion adapter (S2, S5)</strong><span>The frozen carrying policy and the residual interface that adapts it.</span></li>
+            <li><strong>Observation residual policy (S3)</strong><span>Coordinated view and task corrections learned from human video.</span></li>
+            <li><strong>LOOK/SKIP selection (S4)</strong><span>Safety gate and outcome predictor that decide when to look.</span></li>
+            <li><strong>Whole-body execution (S6)</strong><span>Body, hand, and neck tracking at 50&nbsp;Hz.</span></li>
+            <li><strong>Human egocentric data pipeline (L1)</strong><span>Recovering and retargeting head and hand motion to the robot.</span></li>
+            <li><strong>Simulation &amp; branch rollouts (L2)</strong><span>GPU-parallel scenes and matched branch rollouts for training and evaluation.</span></li>
+          </ul>
+          <p class="planned-note">Implementation progress will be posted as each subsystem is built.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell"><strong>Ego2WholeBody · CMU MRSD Team H</strong><span>Carnegie Mellon University · Master of Science in Robotic Systems Development</span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team · Ego2WholeBody · CMU MRSD Team H</title>
+  <meta name="description" content="Ego2WholeBody team: CMU MRSD Team H members, roles, and technical areas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Team · Ego2WholeBody · CMU MRSD Team H">
+  <meta property="og:description" content="Ego2WholeBody team: CMU MRSD Team H members, roles, and technical areas.">
+  <meta property="og:url" content="https://chengnih.github.io/MRSD-team-website/team.html">
+  <link rel="canonical" href="https://chengnih.github.io/MRSD-team-website/team.html">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="script.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Ego2WholeBody home">Ego2WholeBody</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Open navigation</span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">System Summary</a>
+        <a href="system-design.html">System Design</a>
+        <a href="system-implementation.html">System Implementation</a>
+        <a href="system-performance.html">System Performance</a>
+        <a href="project-management.html">Project Management</a>
+        <a href="media.html">Media</a>
+        <a href="team.html" class="active" aria-current="page">Team</a>
+        <a href="documents.html">Documents</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="shell">
+        <p class="eyebrow">Team</p>
+        <h1>Meet the team</h1>
+        <p class="lead">Five MRSD students building Ego2WholeBody with our sponsors, Trace Labs and Zhang Lab.</p>
+      </div>
+    </section>
+
+    <section class="members section" id="members" aria-label="Team members">
+      <div class="shell">
+        <section class="overview-card team-areas" aria-labelledby="areas-title">
+          <h2 id="areas-title">Team Technical Areas</h2>
+          <ul class="topic-chips">
+              <li>Active Perception &amp; Viewpoint Control</li>
+              <li>Humanoid Whole-Body Control &amp; Loaded Carrying</li>
+              <li>Egocentric Video &amp; Head/Hand Motion Retargeting</li>
+              <li>Residual Policy Learning &amp; Reinforcement Learning</li>
+              <li>GPU-Parallel Simulation &amp; Branch Rollouts</li>
+              <li>Humanoid Hardware Integration (RP1, Neck &amp; Camera)</li>
+              <li>Full-Stack Systems Integration &amp; Policy Evaluation</li>
+            </ul>
+        </section>
+
+        <div class="member-grid">
+          <article class="member-card">
+            <div class="member-header">
+              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/audrey-du.jpg" alt="Moyun (Audrey) Du" width="600" height="900" loading="lazy"></div>
+              <div class="member-identity"><p class="member-label">Research Direction &amp; System Integration</p><h3>Moyun <span>(Audrey) Du</span></h3><p class="member-summary">Focuses on robot manipulation and cross-embodiment learning through diffusion policies, egocentric video pretraining, and 3D trajectory alignment.</p></div>
+            </div>
+            <div class="profile-field"><h4>Background</h4><p>Cornell University | B.S. in Computer Science · Cornell PoRTAL Lab</p></div>
+            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>Diffusion Policies</li><li>Cross-Embodiment Learning</li><li>Egocentric Video Pretraining</li><li>Robot Manipulation</li><li>PyTorch</li><li>HuggingFace</li><li>LeRobot</li></ul></div>
+            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Research Direction &amp; System Integration · RP1 Platform &amp; PartyMimic Adaptation · Human Head-Pose Recovery</p></div>
+            <details>
+              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
+              <ul class="experience">
+                <li>Cross-Embodiment Manipulation Learning — Reduces human–robot embodiment mismatch through diffusion noising and selective transfer of useful human demonstrations for manipulation policy learning</li>
+                <li>Egocentric Pretraining for Bimanual Manipulation — Converts in-the-wild egocentric videos into aligned 3D hand trajectories to pretrain few-shot bimanual manipulation policies</li>
+              </ul>
+            </details>
+            <nav class="profile-links" aria-label="Moyun Du professional links"><a href="https://www.linkedin.com/in/moyun-du-57a703253/">LinkedIn</a><a href="https://portal-cornell.github.io/X-Diffusion/">X-Diffusion</a></nav>
+          </article>
+
+          <article class="member-card">
+            <div class="member-header">
+              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/anderlin-huang.jpg" alt="Cheng-Ning (Anderlin) Huang" width="677" height="900" loading="lazy"></div>
+              <div class="member-identity"><p class="member-label">Carrying Policy &amp; Whole-Body Execution</p><h3>Cheng-Ning <span>(Anderlin) Huang</span></h3><p class="member-summary">Focuses on 3D perception and computer-vision data pipelines, with experience in Gaussian Splatting, ROS-based autonomy, and production mapping systems.</p></div>
+            </div>
+            <div class="profile-field"><h4>Background</h4><p>National Tsing Hua University | B.S. in Electrical Engineering and Computer Science</p></div>
+            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>3D Computer Vision</li><li>Multi-View 3D Reconstruction</li><li>Large-Scale Data Pipelines</li><li>PyTorch</li><li>HuggingFace</li><li>Software Engineering</li></ul></div>
+            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Carrying Policy &amp; Residual Interface · Whole-Body Execution · Occlusion Benchmarks &amp; Evaluation</p></div>
+            <details>
+              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
+              <ul class="experience">
+                <li>Microsoft Bing Maps — Debugged and optimized production geocoding pipelines for large-scale mapping systems</li>
+                <li>NTHU CV Lab — Developed Gaussian Splatting methods for 3D reconstruction in reflective scenes</li>
+              </ul>
+            </details>
+            <nav class="profile-links" aria-label="Cheng-Ning Huang professional links"><a href="https://hcn-1222-github-io.vercel.app/">Webpage</a><a href="https://www.linkedin.com/in/anderlinhuang">LinkedIn</a><a href="https://github.com/HCN1222">GitHub</a></nav>
+          </article>
+
+          <article class="member-card">
+            <div class="member-header">
+              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/aasta-liu.jpg" alt="Aasta Liu" width="741" height="900" loading="lazy"></div>
+              <div class="member-identity"><p class="member-label">Task Design &amp; Validation Demos</p><h3>Aasta Liu</h3><p class="member-summary">Focuses on full-stack robotics integration, combining ROS 2 state machines, LiDAR perception, localization, and industrial hardware–software coordination.</p></div>
+            </div>
+            <div class="profile-field"><h4>Background</h4><p>TAC-Dynamics | Robotics Engineer</p></div>
+            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>ROS 2 Systems Integration</li><li>Real-Robot Deployment &amp; Debugging</li><li>LiDAR Perception &amp; Sensor Fusion</li><li>State-Machine Design</li><li>PyTorch</li></ul></div>
+            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Task &amp; Scene Design · Validation Demonstrations &amp; Test Plan · Human Data Recording</p></div>
+            <details>
+              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
+              <ul class="experience">
+                <li>TAC-Dynamics | Robotics Engineer — Architected a ROS 2 state machine coordinating navigation, hardware I/O, and warehouse-control-system communication for deterministic state transitions</li>
+                <li>TAC-Dynamics | Robotics Engineer — Built a LiDAR landmark-perception module and achieved ±1 mm rail docking by fusing absolute barcode positioning with wheel odometry</li>
+                <li>Industrial Technology Research Institute | Research Intern — Proposed a VectorNet-based waypoint-annotation framework with multi-head attention</li>
+              </ul>
+            </details>
+            <nav class="profile-links" aria-label="Aasta Liu professional links"><a href="https://www.linkedin.com/in/chieh-yu-liu-081697237/">LinkedIn</a><a href="https://github.com/Chieh-Yu2002">GitHub</a></nav>
+          </article>
+
+          <article class="member-card">
+            <div class="member-header">
+              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/yiheng-sun.jpg" alt="Yiheng Sun" width="900" height="900" loading="lazy"></div>
+              <div class="member-identity"><p class="member-label">Human Egocentric Data &amp; Compute</p><h3>Yiheng Sun</h3><p class="member-summary">Focuses on robot control and kinematic modeling, supported by experience in sensor fusion, mechanical design, and physical human–robot interaction.</p></div>
+            </div>
+            <div class="profile-field"><h4>Background</h4><p>University of Melbourne | B.S. in Mechatronic Engineering Systems</p></div>
+            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>Mechanical System Design</li><li>Kinematic Modeling</li><li>Robot Control</li><li>Sensor Fusion</li><li>PyTorch</li><li>HuggingFace</li></ul></div>
+            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Human Egocentric Data Pipeline · Compute Profiling &amp; Cloud GPUs · Branch-Rollout Dataset</p></div>
+            <details>
+              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
+              <ul class="experience">
+                <li>Human Robotics Laboratory — Developed intensity- and spatial-information-based dust filtering for LiDAR point clouds</li>
+                <li>Human Robotics Laboratory — Modeled physical human–robot interaction using knee-exoskeleton experimental data</li>
+              </ul>
+            </details>
+            <nav class="profile-links" aria-label="Yiheng Sun professional links"><a href="https://www.linkedin.com/in/yihengsun">LinkedIn</a></nav>
+          </article>
+
+          <article class="member-card">
+            <div class="member-header">
+              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/zean-wan.jpg" alt="Zean Wan" width="772" height="900" loading="lazy"></div>
+              <div class="member-identity"><p class="member-label">LOOK/SKIP Selection &amp; Neck Integration</p><h3>Zean Wan</h3><p class="member-summary">Focuses on robot learning and VLA-based decision-making, with experience in mixed-reality testbeds, sim-to-real transfer, and safety-constrained autonomy.</p></div>
+            </div>
+            <div class="profile-field"><h4>Background</h4><p>Boston University | B.S. in Computer Engineering</p></div>
+            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>VLA-Based Decision-Making</li><li>Robot Learning</li><li>Sim-to-Real Transfer</li><li>Reinforcement Learning</li><li>PyTorch</li></ul></div>
+            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>LOOK/SKIP Selection &amp; Outcome Predictor · Hardware Access &amp; Neck Integration · World-Model Comparison</p></div>
+            <details>
+              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
+              <ul class="experience">
+                <li>BU CODES Lab — Developed a mixed-reality multi-agent CAV testbed integrating physical robots, CARLA, motion capture, and ROS</li>
+                <li>VLA-Based Traffic Coordination Research — Developed a VLA-based decision-making system for CAV control with safety constraints</li>
+              </ul>
+            </details>
+            <nav class="profile-links" aria-label="Zean Wan professional links"><a href="https://www.linkedin.com/in/zean-wan-a9a2a3303/">LinkedIn</a></nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell"><strong>Ego2WholeBody · CMU MRSD Team H</strong><span>Carnegie Mellon University · Master of Science in Robotic Systems Development</span></div>
+  </footer>
+</body>
+</html>

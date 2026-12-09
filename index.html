@@ -10,7 +10,7 @@
   <meta property="og:description" content="CMU MRSD Team H (Ego2WholeBody): humanoid robots that learn from egocentric human video when and how to re-observe while carrying loads that block their view.">
   <meta property="og:url" content="https://chengnih.github.io/MRSD-team-website/">
   <link rel="canonical" href="https://chengnih.github.io/MRSD-team-website/">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="script.js?v=5" defer></script>
 </head>
 <body>
@@ -18,25 +18,32 @@
 
   <header class="site-header" data-header>
     <nav class="nav shell" aria-label="Primary navigation">
-      <a class="brand" href="#overview" aria-label="CMU MRSD Team H home">CMU MRSD Team H</a>
+      <a class="brand" href="index.html" aria-label="Ego2WholeBody home">Ego2WholeBody</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Open navigation</span>
         <span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <div class="nav-links" id="nav-links">
-        <a href="#overview">Team Overview</a>
-        <a href="#members">Members</a>
+        <a href="index.html" class="active" aria-current="page">System Summary</a>
+        <a href="system-design.html">System Design</a>
+        <a href="system-implementation.html">System Implementation</a>
+        <a href="system-performance.html">System Performance</a>
+        <a href="project-management.html">Project Management</a>
+        <a href="media.html">Media</a>
+        <a href="team.html">Team</a>
+        <a href="documents.html">Documents</a>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <section class="overview" id="overview" aria-labelledby="overview-title">
+    <section class="overview" aria-labelledby="overview-title">
       <div class="shell">
         <header class="overview-header hero">
           <figure class="hero-media">
             <div class="hero-photo-frame">
-              <img class="hero-photo" src="assets/hero/rp1-humanoid.jpg" alt="RoboParty RP1 humanoid robot seated on its open transport case in the lab" width="1100" height="1100" fetchpriority="high">            </div>
+              <img class="hero-photo" src="assets/hero/rp1-humanoid.jpg" alt="RoboParty RP1 humanoid robot seated on its open transport case in the lab" width="1100" height="1100" fetchpriority="high">
+            </div>
             <figcaption class="hero-quote">“You stand in the presence of RP1 Simborn of House RoboParty, rightful heir to the Flight-Case Throne, rightful King of the Corridors and the Doorways, Protector of the Load, the Lord of LOOK and SKIP, the Khal of the Great Carpet Sea, the Unfallen, the Breaker of Chains.”</figcaption>
           </figure>
           <div class="hero-text">
@@ -51,139 +58,88 @@
             </div>
           </div>
         </header>
+      </div>
+    </section>
 
-        <div class="overview-grid">
-          <section class="overview-card" aria-labelledby="areas-title">
-            <h2 id="areas-title">Team Technical Areas</h2>
-            <ul class="topic-chips">
-              <li>Active Perception &amp; Viewpoint Control</li>
-              <li>Humanoid Whole-Body Control &amp; Loaded Carrying</li>
-              <li>Egocentric Video &amp; Head/Hand Motion Retargeting</li>
-              <li>Residual Policy Learning &amp; Reinforcement Learning</li>
-              <li>GPU-Parallel Simulation &amp; Branch Rollouts</li>
-              <li>Humanoid Hardware Integration (RP1, Neck &amp; Camera)</li>
-              <li>Full-Stack Systems Integration &amp; Policy Evaluation</li>
-            </ul>
-          </section>
-          <section class="overview-card interests" aria-labelledby="interests-title">
-            <h2 id="interests-title">Project Focus</h2>
-            <ul class="interest-list">
-              <li>Reliable Delivery Under Occlusion: Recover at Least Half the Success Lost When the Load Hides the Path</li>
-              <li>Learned LOOK/SKIP Decisions: Re-Observe Only When Memory Is Stale and It Matters</li>
-              <li>Look While Carrying: Coordinated Neck, Torso &amp; Arm Corrections on a Frozen Carrying Policy</li>
-              <li>Human Re-Observation Priors Retargeted from Egocentric Video</li>
-              <li>Spring 2027: Single-Humanoid Corridor Turn · Fall 2027: Two-Humanoid Table Carry</li>
-            </ul>
-          </section>
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="shell">
+        <header class="section-heading">
+          <p class="eyebrow">System Summary</p>
+          <h2 id="problem-title">Problem Description</h2>
+        </header>
+
+        <div class="split">
+          <div class="prose">
+            <p>Humanoid robots are expected to move boxes, trays, and furniture through homes, hospitals, and warehouses. A bulky load, however, blocks the view: the floor ahead, a doorway edge, and the drop-off point disappear behind the box. Learned carrying policies keep acting on their last view, so a cart pushed into the corridor or a misjudged doorway leads to collisions, drops, and failed deliveries.</p>
+            <p>People handle this by looking again. A person carrying a box leans, turns the head, or slows down to re-check the path, and does not look when memory is still good enough. Egocentric human video records both decisions and how the head, torso, and arms move together to obtain the view while carrying.</p>
+            <p>A single-robot test shows the gap. On a 90° corridor turn with a 40&nbsp;cm, 2.25&nbsp;kg box, a frozen carrying policy delivered the box in only 2 of 384 strict trials, and adding a learned joint correction raised this to 320 of 384. The correction can be layered on a fixed policy, but it does not yet decide when to look or what each look costs.</p>
+            <p><strong>Ego2WholeBody</strong> aims for a humanoid that keeps delivering its load when the load blocks its view.</p>
+          </div>
+          <figure class="figure-card">
+            <img src="assets/figures/corridor-turn-sim.jpg" alt="Simulation of the RP1 humanoid carrying a box around a 90-degree corridor turn, comparing a frozen baseline with a baseline plus joint residual" width="673" height="378" loading="lazy">
+            <figcaption>
+              <span class="stat-row"><span class="stat"><strong>2 / 384</strong>frozen baseline</span><span class="stat stat--good"><strong>320 / 384</strong>+ learned joint residual</span></span>
+              Strict deliveries on the simulated 90° corridor turn (RP1, 40&nbsp;cm / 2.25&nbsp;kg box).
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3 class="subhead">What we commit to</h3>
+        <ul class="goal-grid">
+          <li><strong>Reliable delivery under occlusion</strong><span>Recover at least half of the task success lost when the load hides the path or the goal.</span></li>
+          <li><strong>Looking only when it matters</strong><span>Re-observe when memory is stale and the missing information affects the next action.</span></li>
+          <li><strong>Safe re-observation</strong><span>Add no drops, falls, or collisions, and little task time.</span></li>
+          <li><strong>Human-learned behavior</strong><span>Learn re-observation motions from egocentric human video rather than hand-scripting them.</span></li>
+        </ul>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Who it is for</h3>
+            <p>Robotics researchers and integrators who deploy learned carrying policies, and eventually facility, logistics, and household operators.</p>
+          </div>
+          <div class="info-card">
+            <h3>Scope</h3>
+            <dl class="timeline">
+              <div><dt>Spring 2027</dt><dd>A single humanoid carries a box around a 90° corridor turn.</dd></div>
+              <div><dt>Fall 2027</dt><dd>Two humanoids jointly carry a table through a doorway.</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="members section" id="members" aria-labelledby="members-title">
+    <section class="section section--alt" id="use-case" aria-labelledby="use-case-title">
       <div class="shell">
         <header class="section-heading">
-          <p class="eyebrow">Team at a Glance</p>
-          <h2 id="members-title">Meet the team</h2>
+          <p class="eyebrow">System Summary</p>
+          <h2 id="use-case-title">Use Case</h2>
         </header>
 
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-header">
-              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/anderlin-huang.jpg" alt="Cheng-Ning (Anderlin) Huang" width="677" height="900" loading="lazy"></div>
-              <div class="member-identity"><p class="member-label">Carrying Policy &amp; Whole-Body Execution</p><h3>Cheng-Ning <span>(Anderlin) Huang</span></h3><p class="member-summary">Focuses on 3D perception and computer-vision data pipelines, with experience in Gaussian Splatting, ROS-based autonomy, and production mapping systems.</p></div>
-            </div>
-            <div class="profile-field"><h4>Background</h4><p>National Tsing Hua University | B.S. in Electrical Engineering and Computer Science</p></div>
-            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>3D Computer Vision</li><li>Multi-View 3D Reconstruction</li><li>Large-Scale Data Pipelines</li><li>PyTorch</li><li>HuggingFace</li><li>Software Engineering</li></ul></div>
-            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Carrying Policy &amp; Residual Interface · Whole-Body Execution · Occlusion Benchmarks &amp; Evaluation</p></div>
-            <details>
-              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
-              <ul class="experience">
-                <li>Microsoft Bing Maps — Debugged and optimized production geocoding pipelines for large-scale mapping systems</li>
-                <li>NTHU CV Lab — Developed Gaussian Splatting methods for 3D reconstruction in reflective scenes</li>
-              </ul>
-            </details>
-            <nav class="profile-links" aria-label="Cheng-Ning Huang professional links"><a href="https://hcn-1222-github-io.vercel.app/">Webpage</a><a href="https://www.linkedin.com/in/anderlinhuang">LinkedIn</a><a href="https://github.com/HCN1222">GitHub</a></nav>
-          </article>
+        <div class="prose prose--wide">
+          <p>A humanoid robot delivers boxes of supplies in a hospital or warehouse, from a receiving room to a storage shelf at the end of an L-shaped corridor. The corridor is about one meter wide and turns 90° before the shelf. Carts and bins are often left in the corridor, and the boxes are large enough to hide the floor in front of the robot's feet. An operator assigns deliveries from a workstation and supervises them, but does not teleoperate the robot.</p>
+        </div>
 
-          <article class="member-card">
-            <div class="member-header">
-              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/yiheng-sun.jpg" alt="Yiheng Sun" width="900" height="900" loading="lazy"></div>
-              <div class="member-identity"><p class="member-label">Human Egocentric Data &amp; Compute</p><h3>Yiheng Sun</h3><p class="member-summary">Focuses on robot control and kinematic modeling, supported by experience in sensor fusion, mechanical design, and physical human–robot interaction.</p></div>
-            </div>
-            <div class="profile-field"><h4>Background</h4><p>University of Melbourne | B.S. in Mechatronic Engineering Systems</p></div>
-            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>Mechanical System Design</li><li>Kinematic Modeling</li><li>Robot Control</li><li>Sensor Fusion</li><li>PyTorch</li><li>HuggingFace</li></ul></div>
-            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Human Egocentric Data Pipeline · Compute Profiling &amp; Cloud GPUs · Branch-Rollout Dataset</p></div>
-            <details>
-              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
-              <ul class="experience">
-                <li>Human Robotics Laboratory — Developed intensity- and spatial-information-based dust filtering for LiDAR point clouds</li>
-                <li>Human Robotics Laboratory — Modeled physical human–robot interaction using knee-exoskeleton experimental data</li>
-              </ul>
-            </details>
-            <nav class="profile-links" aria-label="Yiheng Sun professional links"><a href="https://www.linkedin.com/in/yihengsun">LinkedIn</a></nav>
-          </article>
+        <figure class="figure-card figure-card--wide">
+          <img src="assets/figures/use-case-corridor.png" alt="Operational concept: a humanoid carries a box along an L-shaped corridor from the receiving room to a shelf, skipping re-observation on the straight section and looking around the corner to avoid a cart" width="1362" height="763" loading="lazy">
+          <figcaption>Operational concept. The robot skips re-observation on the straight section (1), looks while carrying at the corner (2–3), adapts its path around a cart (4), and delivers to the shelf (5).</figcaption>
+        </figure>
 
-          <article class="member-card">
-            <div class="member-header">
-              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/audrey-du.jpg" alt="Moyun (Audrey) Du" width="600" height="900" loading="lazy"></div>
-              <div class="member-identity"><p class="member-label">Research Direction &amp; System Integration</p><h3>Moyun <span>(Audrey) Du</span></h3><p class="member-summary">Focuses on robot manipulation and cross-embodiment learning through diffusion policies, egocentric video pretraining, and 3D trajectory alignment.</p></div>
-            </div>
-            <div class="profile-field"><h4>Background</h4><p>Cornell University | B.S. in Computer Science · Cornell PoRTAL Lab</p></div>
-            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>Diffusion Policies</li><li>Cross-Embodiment Learning</li><li>Egocentric Video Pretraining</li><li>Robot Manipulation</li><li>PyTorch</li><li>HuggingFace</li><li>LeRobot</li></ul></div>
-            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Research Direction &amp; System Integration · RP1 Platform &amp; PartyMimic Adaptation · Human Head-Pose Recovery</p></div>
-            <details>
-              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
-              <ul class="experience">
-                <li>Cross-Embodiment Manipulation Learning — Reduces human–robot embodiment mismatch through diffusion noising and selective transfer of useful human demonstrations for manipulation policy learning</li>
-                <li>Egocentric Pretraining for Bimanual Manipulation — Converts in-the-wild egocentric videos into aligned 3D hand trajectories to pretrain few-shot bimanual manipulation policies</li>
-              </ul>
-            </details>
-            <nav class="profile-links" aria-label="Moyun Du professional links"><a href="https://www.linkedin.com/in/moyun-du-57a703253/">LinkedIn</a><a href="https://portal-cornell.github.io/X-Diffusion/">X-Diffusion</a></nav>
-          </article>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><strong>Skip when memory is enough</strong><p>On the straight section the box blocks the lower half of the view, but the corridor has not changed since the last look, so the robot skips re-observation and continues from memory at full speed.</p></div></li>
+          <li><span class="step-num">2–3</span><div><strong>Look while carrying</strong><p>Approaching the corner, its memory of the area behind it is stale. Instead of stopping to turn in place, the head turns toward the corner, the torso leans slightly to the side, and the arms shift the box so the grasp stays stable.</p></div></li>
+          <li><span class="step-num">4</span><div><strong>Adapt and continue</strong><p>Within about one second, the new view reveals a supply cart just past the corner. The robot widens its turn to pass the cart without touching it, returns the box to its nominal carrying pose, and continues. When the shelf is hidden again a few steps later, the fresh view is still valid, so it does not look again.</p></div></li>
+          <li><span class="step-num">5</span><div><strong>Deliver and report</strong><p>At the shelf, the robot lowers and releases the box. The operator's log shows one re-observation, two skipped re-observations, no contacts, and only a few seconds of extra time compared with a clear-view run.</p></div></li>
+        </ol>
 
-          <article class="member-card">
-            <div class="member-header">
-              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/zean-wan.jpg" alt="Zean Wan" width="772" height="900" loading="lazy"></div>
-              <div class="member-identity"><p class="member-label">LOOK/SKIP Selection &amp; Neck Integration</p><h3>Zean Wan</h3><p class="member-summary">Focuses on robot learning and VLA-based decision-making, with experience in mixed-reality testbeds, sim-to-real transfer, and safety-constrained autonomy.</p></div>
-            </div>
-            <div class="profile-field"><h4>Background</h4><p>Boston University | B.S. in Computer Engineering</p></div>
-            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>VLA-Based Decision-Making</li><li>Robot Learning</li><li>Sim-to-Real Transfer</li><li>Reinforcement Learning</li><li>PyTorch</li></ul></div>
-            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>LOOK/SKIP Selection &amp; Outcome Predictor · Hardware Access &amp; Neck Integration · World-Model Comparison</p></div>
-            <details>
-              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
-              <ul class="experience">
-                <li>BU CODES Lab — Developed a mixed-reality multi-agent CAV testbed integrating physical robots, CARLA, motion capture, and ROS</li>
-                <li>VLA-Based Traffic Coordination Research — Developed a VLA-based decision-making system for CAV control with safety constraints</li>
-              </ul>
-            </details>
-            <nav class="profile-links" aria-label="Zean Wan professional links"><a href="https://www.linkedin.com/in/zean-wan-a9a2a3303/">LinkedIn</a></nav>
-          </article>
-
-          <article class="member-card">
-            <div class="member-header">
-              <div class="member-photo-wrap"><img class="member-photo" src="assets/team/aasta-liu.jpg" alt="Aasta Liu" width="741" height="900" loading="lazy"></div>
-              <div class="member-identity"><p class="member-label">Task Design &amp; Validation Demos</p><h3>Aasta Liu</h3><p class="member-summary">Focuses on full-stack robotics integration, combining ROS 2 state machines, LiDAR perception, localization, and industrial hardware–software coordination.</p></div>
-            </div>
-            <div class="profile-field"><h4>Background</h4><p>TAC-Dynamics | Robotics Engineer</p></div>
-            <div class="profile-field"><h4>Top Technical Strengths</h4><ul class="strengths"><li>ROS 2 Systems Integration</li><li>Real-Robot Deployment &amp; Debugging</li><li>LiDAR Perception &amp; Sensor Fusion</li><li>State-Machine Design</li><li>PyTorch</li></ul></div>
-            <div class="project-interest"><h4>Ego2WholeBody Role</h4><p>Task &amp; Scene Design · Validation Demonstrations &amp; Test Plan · Human Data Recording</p></div>
-            <details>
-              <summary>View relevant experience <span aria-hidden="true">+</span></summary>
-              <ul class="experience">
-                <li>TAC-Dynamics | Robotics Engineer — Architected a ROS 2 state machine coordinating navigation, hardware I/O, and warehouse-control-system communication for deterministic state transitions</li>
-                <li>TAC-Dynamics | Robotics Engineer — Built a LiDAR landmark-perception module and achieved ±1 mm rail docking by fusing absolute barcode positioning with wheel odometry</li>
-                <li>Industrial Technology Research Institute | Research Intern — Proposed a VectorNet-based waypoint-annotation framework with multi-head attention</li>
-              </ul>
-            </details>
-            <nav class="profile-links" aria-label="Aasta Liu professional links"><a href="https://www.linkedin.com/in/chieh-yu-liu-081697237/">LinkedIn</a><a href="https://github.com/Chieh-Yu2002">GitHub</a></nav>
-          </article>
+        <div class="prose prose--wide">
+          <p>The same capability applies to cooperative carrying in Fall 2027. When a folding table must pass a narrow doorway, the forward robot shares its view, and the backward robot re-observes the door frame only when the remaining clearance is uncertain.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="shell"><strong>CMU MRSD Team H · Ego2WholeBody</strong></div>
+    <div class="shell"><strong>Ego2WholeBody · CMU MRSD Team H</strong><span>Carnegie Mellon University · Master of Science in Robotic Systems Development</span></div>
   </footer>
 </body>
 </html>
