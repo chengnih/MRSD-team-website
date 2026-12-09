@@ -125,7 +125,9 @@ h1 { margin: 0; max-width: 920px; font-size: clamp(2.25rem, 3.2vw, 2.5rem); lett
 .doc-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 20px 0 24px; }
 .button { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; background: var(--burgundy); border-radius: 6px; color: var(--white); font-size: .95rem; font-weight: 750; text-decoration: none; }
 .button:hover { background: var(--burgundy-dark); }
+.button--placeholder, .button--placeholder:hover { background: #e9e7e2; color: var(--muted); cursor: default; }
 .doc-link-note { color: var(--muted); font-size: .9rem; }
+.media-feature { max-width: 760px; margin-bottom: 20px; }
 .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
 
 .members { background: var(--paper); }
